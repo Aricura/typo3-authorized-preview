@@ -1,0 +1,14 @@
+page = PAGE
+page {
+    10 = TEXT
+    10.data = page:title
+    10.wrap = <h1>|</h1>
+    20 = CONTENT
+    20 {
+        table = tt_content
+        select.orderBy = sorting
+        renderObj = TEXT
+        renderObj.field = header
+        renderObj.wrap = <p>|</p>
+    }
+}
