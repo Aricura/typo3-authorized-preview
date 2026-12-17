@@ -69,6 +69,11 @@ final readonly class PreviewLinkMiddleware implements MiddlewareInterface
         ) {
             $this->context->setAspect('visibility', $this->context->getAspect('visibility')->withIncludeHiddenPages(true));
             $this->context->setAspect('frontend.preview', new PreviewAspect(true));
+
+            // Keep the preview out of search engines and shared caches (proxies, CDNs).
+            return $handler->handle($request)
+                ->withHeader('Cache-Control', 'private, no-store')
+                ->withHeader('X-Robots-Tag', 'noindex, nofollow');
         }
 
         return $handler->handle($request);

@@ -65,6 +65,8 @@ final class PreviewLinkMiddlewareTest extends FunctionalTestCase
         self::assertStringContainsString('<h1>Hidden page</h1>', $body);
         self::assertStringContainsString('<p>Visible content</p>', $body);
         self::assertStringNotContainsString('Hidden content', $body);
+        self::assertSame('private, no-store', $response->getHeaderLine('Cache-Control'));
+        self::assertSame('noindex, nofollow', $response->getHeaderLine('X-Robots-Tag'));
     }
 
     /**
@@ -104,6 +106,7 @@ final class PreviewLinkMiddlewareTest extends FunctionalTestCase
 
         self::assertSame(200, $response->getStatusCode());
         self::assertStringContainsString('<h1>Visible page</h1>', (string)$response->getBody());
+        self::assertFalse($response->hasHeader('X-Robots-Tag'));
     }
 
     /**
