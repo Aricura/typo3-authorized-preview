@@ -33,6 +33,50 @@ final class PreviewLinkRecordTest extends FunctionalTestCase
         self::assertSame('Client review', $link['description']);
     }
 
+    #[Test]
+    public function newLinkGetsRandomTokenAndDefaultExpiry(): void
+    {
+        $this->createLink(3, ['token' => 'chosen-by-editor']);
+        $this->createLink(3, ['endtime' => 2000000000]);
+
+        [$first, $second] = $this->getLinks(3);
+        self::assertMatchesRegularExpression('/^[A-Za-z0-9_-]{43}$/', $first['token']);
+        self::assertNotSame($first['token'], $second['token']);
+        self::assertSame($GLOBALS['EXEC_TIME'] + 7 * 86400, (int)$first['endtime']);
+        self::assertSame(2000000000, (int)$second['endtime']);
+    }
+
+    #[Test]
+    public function tokenCannotBeChangedLater(): void
+    {
+        $this->createLink(3, []);
+        $link = $this->getLinks(3)[0];
+
+        $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+        $dataHandler->start(['tx_authorizedpreview_links' => [$link['uid'] => ['token' => 'weak', 'description' => 'changed']]], []);
+        $dataHandler->process_datamap();
+
+        $updated = $this->getLinks(3)[0];
+        self::assertSame($link['token'], $updated['token']);
+        self::assertSame('changed', $updated['description']);
+    }
+
+    #[Test]
+    public function copiedPageGetsNewToken(): void
+    {
+        $this->createLink(3, []);
+
+        $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+        $dataHandler->start([], ['pages' => [3 => ['copy' => 1]]]);
+        $dataHandler->process_cmdmap();
+        $copiedPageId = (int)$dataHandler->copyMappingArray_merged['pages'][3];
+
+        $original = $this->getLinks(3)[0];
+        $copy = $this->getLinks($copiedPageId)[0];
+        self::assertNotSame('', $copy['token']);
+        self::assertNotSame($original['token'], $copy['token']);
+    }
+
     /**
      * @param array<string, mixed> $fields
      */
