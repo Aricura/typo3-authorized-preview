@@ -1,0 +1,5 @@
+"pages"
+,"uid","pid","title","slug","hidden","is_siteroot"
+,1,0,"Root","/",0,1
+,2,1,"Visible page","/visible",0,0
+,3,1,"Hidden page","/hidden",1,0
