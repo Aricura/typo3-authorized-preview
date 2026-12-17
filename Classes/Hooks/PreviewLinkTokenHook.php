@@ -32,14 +32,16 @@ final readonly class PreviewLinkTokenHook
             return;
         }
 
-        if ($status !== 'new') {
+        if ('new' !== $status) {
             // The token is never changed after creation, a new link is created instead.
             unset($fieldArray['token']);
+
             return;
         }
 
         $fieldArray['token'] = $this->createToken();
-        if ((int)($fieldArray['endtime'] ?? 0) === 0) {
+
+        if (0 === (int) ($fieldArray['endtime'] ?? 0)) {
             $fieldArray['endtime'] = $this->context->getPropertyFromAspect('date', 'timestamp') + self::DEFAULT_LIFETIME;
         }
     }
@@ -49,11 +51,12 @@ final readonly class PreviewLinkTokenHook
      */
     public function processCmdmap_postProcess(string $command, string $table, int|string $id, mixed $value, DataHandler $dataHandler): void
     {
-        if ($command !== 'copy') {
+        if ('copy' !== $command) {
             return;
         }
 
         $connection = $this->connectionPool->getConnectionForTable(PreviewLinkRepository::TABLE);
+
         foreach ($dataHandler->copyMappingArray[PreviewLinkRepository::TABLE] ?? [] as $newUid) {
             $connection->update(PreviewLinkRepository::TABLE, ['token' => $this->createToken()], ['uid' => (int)$newUid]);
         }

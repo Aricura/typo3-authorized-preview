@@ -49,10 +49,7 @@ return [
     ],
     'types' => [
         '1' => [
-            'showitem' => '
-                token, description,
-                --palette--;;access,
-            ',
+            'showitem' => 'token, description, --palette--;;access',
         ],
     ],
     'palettes' => [

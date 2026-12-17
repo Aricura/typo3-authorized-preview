@@ -21,7 +21,7 @@ final readonly class PreviewLinkRepository
      */
     public function isValidToken(#[\SensitiveParameter] string $token, int $pageId): bool
     {
-        if ($token === '') {
+        if ('' === $token) {
             return false;
         }
 
@@ -36,10 +36,11 @@ final readonly class PreviewLinkRepository
             ->fetchFirstColumn();
 
         foreach ($tokens as $validToken) {
-            if (hash_equals((string)$validToken, $token)) {
+            if (hash_equals((string) $validToken, $token)) {
                 return true;
             }
         }
+
         return false;
     }
 }

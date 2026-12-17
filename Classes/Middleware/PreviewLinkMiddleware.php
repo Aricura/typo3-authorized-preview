@@ -50,17 +50,22 @@ final readonly class PreviewLinkMiddleware implements MiddlewareInterface
         if (!$routing instanceof PageArguments) {
             return $handler->handle($request);
         }
+
         $pageId = $routing->getPageId();
         $cookieName = self::COOKIE_PREFIX . $pageId;
 
         $queryParams = $request->getQueryParams();
+
         if (array_key_exists(PreviewUriBuilder::QUERY_PARAMETER, $queryParams)) {
             $token = $queryParams[PreviewUriBuilder::QUERY_PARAMETER];
             unset($queryParams[PreviewUriBuilder::QUERY_PARAMETER]);
+
             $response = new RedirectResponse($request->getUri()->withQuery(HttpUtility::buildQueryString($queryParams)), 303);
+
             if (is_string($token) && $this->previewLinkRepository->isValidToken($token, $pageId)) {
                 $response = $response->withAddedHeader('Set-Cookie', (string)$this->createCookie($request, $cookieName, $token));
             }
+
             return $response;
         }
 
@@ -68,21 +73,23 @@ final readonly class PreviewLinkMiddleware implements MiddlewareInterface
         if (!is_string($token)) {
             return $handler->handle($request);
         }
+
         $rootline = $this->getRootline($pageId);
-        if (!$this->isHiddenForVisitors($pageId, $rootline, $request)
-            || !$this->previewLinkRepository->isValidToken($token, $pageId)
-        ) {
+
+        if (!$this->isHiddenForVisitors($pageId, $rootline, $request) || !$this->previewLinkRepository->isValidToken($token, $pageId)) {
             return $handler->handle($request);
         }
 
         // Same order as the core preview: simulate the date first, then show what is still hidden.
         $simulatedTime = $this->getSimulatedTime($rootline);
-        if ($simulatedTime !== null) {
+        if (null !== $simulatedTime) {
             $this->simulateTime($simulatedTime);
         }
+
         if ($this->isHiddenForVisitors($pageId, $rootline, $request)) {
             $this->context->setAspect('visibility', $this->context->getAspect('visibility')->withIncludeHiddenPages(true));
         }
+
         $this->context->setAspect('frontend.preview', new PreviewAspect(true));
 
         // Keep the preview out of search engines and shared caches (proxies, CDNs).
@@ -95,6 +102,7 @@ final readonly class PreviewLinkMiddleware implements MiddlewareInterface
     {
         $site = $request->getAttribute('site');
         $normalizedParams = $request->getAttribute('normalizedParams');
+
         return Cookie::create(
             name: $name,
             value: $token,
@@ -118,10 +126,11 @@ final readonly class PreviewLinkMiddleware implements MiddlewareInterface
         $language = $request->getAttribute('language');
         $language = $language instanceof SiteLanguage ? $language : $defaultLanguage;
 
-        if ($language !== null && $pageRepository->checkIfPageIsHidden($pageId, LanguageAspectFactory::createFromSiteLanguage($language))) {
+        if (null !== $language && $pageRepository->checkIfPageIsHidden($pageId, LanguageAspectFactory::createFromSiteLanguage($language))) {
             return true;
         }
-        if ($defaultLanguage !== null && $language !== $defaultLanguage
+
+        if (null !== $defaultLanguage && $language !== $defaultLanguage
             && $pageRepository->checkIfPageIsHidden($pageId, LanguageAspectFactory::createFromSiteLanguage($defaultLanguage))
         ) {
             return true;
@@ -132,6 +141,7 @@ final readonly class PreviewLinkMiddleware implements MiddlewareInterface
                 return true;
             }
         }
+
         return false;
     }
 
@@ -145,25 +155,30 @@ final readonly class PreviewLinkMiddleware implements MiddlewareInterface
     private function getSimulatedTime(array $rootline): ?int
     {
         $schedulingPage = $rootline[0] ?? [];
+
         if (!($schedulingPage['extendToSubpages'] ?? false)) {
             foreach (array_slice($rootline, 1) as $page) {
-                if ((int)($page['uid'] ?? 0) !== 0 && ($page['extendToSubpages'] ?? false)) {
+                if (0 !== (int) ($page['uid'] ?? 0) && ($page['extendToSubpages'] ?? false)) {
                     $schedulingPage = $page;
                     break;
                 }
             }
         }
 
-        $now = (int)$GLOBALS['EXEC_TIME'];
+        $now = (int) $GLOBALS['EXEC_TIME'];
+
         // The access time has a precision of one minute, so a start time with seconds is reached one minute later.
-        $startTime = (int)ceil((int)($schedulingPage['starttime'] ?? 0) / 60) * 60;
-        $endTime = (int)($schedulingPage['endtime'] ?? 0);
-        if ($endTime !== 0 && $endTime < $now) {
+        $startTime = (int) ceil((int) ($schedulingPage['starttime'] ?? 0) / 60) * 60;
+        $endTime = (int) ($schedulingPage['endtime'] ?? 0);
+
+        if (0 !== $endTime && $endTime < $now) {
             return $endTime - 1;
         }
+
         if ($startTime > $now) {
             return $startTime;
         }
+
         return null;
     }
 
