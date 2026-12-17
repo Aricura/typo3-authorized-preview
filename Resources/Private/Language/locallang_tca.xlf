@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:authorized_preview/Resources/Private/Language/locallang_tca.xlf" date="2026-12-17T12:00:00Z" product-name="authorized_preview">
+		<header/>
+		<body>
+			<trans-unit id="pages.tabs.authorized_preview" resname="pages.tabs.authorized_preview">
+				<source>Preview links</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_authorizedpreview_links" resname="pages.tx_authorizedpreview_links">
+				<source>Preview links</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_authorizedpreview_links.description" resname="pages.tx_authorizedpreview_links.description">
+				<source>Anyone with such a link can view this page in the frontend while it is hidden, without a backend login.</source>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links" resname="tx_authorizedpreview_links">
+				<source>Preview link</source>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.token" resname="tx_authorizedpreview_links.token">
+				<source>Link</source>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.token.description" resname="tx_authorizedpreview_links.token.description">
+				<source>Created on save. Without an expiry date the link is valid for 7 days.</source>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.description" resname="tx_authorizedpreview_links.description">
+				<source>Note</source>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.description.description" resname="tx_authorizedpreview_links.description.description">
+				<source>For example who received the link.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

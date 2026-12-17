@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:authorized_preview/Resources/Private/Language/locallang_tca.xlf" date="2026-12-17T12:00:00Z" product-name="authorized_preview">
+		<header/>
+		<body>
+			<trans-unit id="pages.tabs.authorized_preview" resname="pages.tabs.authorized_preview">
+				<source>Preview links</source>
+				<target>Vorschau-Links</target>
+			</trans-unit>
+			<trans-unit id="pages.tx_authorizedpreview_links" resname="pages.tx_authorizedpreview_links">
+				<source>Preview links</source>
+				<target>Vorschau-Links</target>
+			</trans-unit>
+			<trans-unit id="pages.tx_authorizedpreview_links.description" resname="pages.tx_authorizedpreview_links.description">
+				<source>Anyone with such a link can view this page in the frontend while it is hidden, without a backend login.</source>
+				<target>Wer einen solchen Link hat, sieht diese Seite im Frontend, auch wenn sie versteckt ist – ohne Backend-Login.</target>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links" resname="tx_authorizedpreview_links">
+				<source>Preview link</source>
+				<target>Vorschau-Link</target>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.token" resname="tx_authorizedpreview_links.token">
+				<source>Link</source>
+				<target>Link</target>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.token.description" resname="tx_authorizedpreview_links.token.description">
+				<source>Created on save. Without an expiry date the link is valid for 7 days.</source>
+				<target>Wird beim Speichern erzeugt. Ohne Ablaufdatum ist der Link 7 Tage gültig.</target>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.description" resname="tx_authorizedpreview_links.description">
+				<source>Note</source>
+				<target>Notiz</target>
+			</trans-unit>
+			<trans-unit id="tx_authorizedpreview_links.description.description" resname="tx_authorizedpreview_links.description.description">
+				<source>For example who received the link.</source>
+				<target>Zum Beispiel, wer den Link bekommen hat.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
