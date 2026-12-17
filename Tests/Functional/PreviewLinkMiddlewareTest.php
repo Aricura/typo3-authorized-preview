@@ -69,6 +69,38 @@ final class PreviewLinkMiddlewareTest extends FunctionalTestCase
         self::assertSame('noindex, nofollow', $response->getHeaderLine('X-Robots-Tag'));
     }
 
+    #[Test]
+    public function scheduledPageIsShownAsOfItsStartTime(): void
+    {
+        $response = $this->request('/scheduled', ['authorized_preview_4' => 'valid-token-of-scheduled-page']);
+        $body = (string)$response->getBody();
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('<h1>Scheduled page</h1>', $body);
+        self::assertStringContainsString('<p>Content starting before the page</p>', $body);
+        self::assertStringNotContainsString('Content starting after the page', $body);
+    }
+
+    #[Test]
+    public function expiredPageIsShown(): void
+    {
+        $response = $this->request('/expired', ['authorized_preview_5' => 'valid-token-of-expired-page']);
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('<h1>Expired page</h1>', (string)$response->getBody());
+    }
+
+    #[Test]
+    public function pageInScheduledSectionIsShown(): void
+    {
+        self::assertSame(403, $this->request('/section/page')->getStatusCode());
+
+        $response = $this->request('/section/page', ['authorized_preview_7' => 'valid-token-of-page-in-scheduled-section']);
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('<h1>Page in scheduled section</h1>', (string)$response->getBody());
+    }
+
     /**
      * @return array<string, array{string, string}>
      */

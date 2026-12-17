@@ -44,6 +44,9 @@ Editors need, in their backend user group:
 - With a valid cookie the page is rendered like the core frontend preview for backend users:
   hidden pages are shown, hidden content elements stay hidden, the page cache is bypassed
   and the response carries `Cache-Control: private, no-store` and `X-Robots-Tag: noindex, nofollow`.
+- Pages with a start date in the future (or an end date in the past), also through a parent page
+  with "extend to subpages", are shown as of that date, like the core preview does with
+  `ADMCMD_simTime`. Content elements appear as they will at that time.
 - No backend user session is created at any time.
 
 ### Reverse proxies and static file caches
@@ -59,8 +62,8 @@ Expired links stop working at once. To delete them from the database, add a sche
 
 ## Limitations
 
-- Pages with a start date in the future are not supported. The core shows them to backend
-  users by simulating a date (`ADMCMD_simTime`), which this extension does not do.
+- Pages restricted to frontend user groups are not previewed. The core simulates a user
+  group for backend users (`ADMCMD_simUser`), this extension does not.
 - Links created in a workspace work only after they are published to live.
 - Copying a page copies its links with new tokens.
 

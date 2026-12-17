@@ -1,13 +1,20 @@
 "pages"
-,"uid","pid","title","slug","hidden","starttime","is_siteroot"
-,4,1,"Scheduled page","/scheduled",0,2000000000,0
+,"uid","pid","title","slug","hidden","starttime","endtime","extendToSubpages","is_siteroot"
+,4,1,"Scheduled page","/scheduled",0,2000000000,0,0,0
+,5,1,"Expired page","/expired",0,0,1000000000,0,0
+,6,1,"Scheduled section","/section",0,2000000000,0,1,0
+,7,6,"Page in scheduled section","/section/page",0,0,0,0,0
 "tt_content"
-,"uid","pid","header","hidden","CType"
-,1,3,"Visible content",0,"header"
-,2,3,"Hidden content",1,"header"
+,"uid","pid","header","hidden","starttime","CType"
+,1,3,"Visible content",0,0,"header"
+,2,3,"Hidden content",1,0,"header"
+,3,4,"Content starting before the page",0,1900000000,"header"
+,4,4,"Content starting after the page",0,2100000000,"header"
 "tx_authorizedpreview_links"
 ,"uid","pid","page","token","hidden","endtime"
 ,1,3,3,"valid-token-of-hidden-page",0,0
 ,2,3,3,"expired-token",0,1000000000
 ,3,3,3,"revoked-token",1,0
 ,4,4,4,"valid-token-of-scheduled-page",0,0
+,5,5,5,"valid-token-of-expired-page",0,0
+,6,7,7,"valid-token-of-page-in-scheduled-section",0,0
