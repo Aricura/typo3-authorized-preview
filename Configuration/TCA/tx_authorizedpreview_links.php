@@ -34,6 +34,7 @@ return [
             'description' => 'LLL:EXT:authorized_preview/Resources/Private/Language/locallang_tca.xlf:tx_authorizedpreview_links.token.description',
             'config' => [
                 'type' => 'input',
+                'renderType' => 'authorizedPreviewUrl',
                 'readOnly' => true,
             ],
         ],
